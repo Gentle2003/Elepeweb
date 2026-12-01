@@ -495,6 +495,10 @@ footer a{color:var(--teal);text-decoration:none}
           <div><b>ELEPE on X</b><span id="xHandle"></span></div>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
         </a>
+        <a class="channel" id="tgChannel" target="_blank" rel="noopener" hidden>
+          <div><b>ELEPE on Telegram</b><span id="tgHandle"></span></div>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+        </a>
       </aside>
     </div>
   </section>
@@ -514,7 +518,8 @@ footer a{color:var(--teal);text-decoration:none}
 var ELEPE = {
   contract: "",      // token contract address, e.g. "0x1234...abcd"
   dexscreener: "",   // full Dexscreener URL
-  x: "elysiumpepe__"  // X handle without @
+  x: "elysiumpepe__", // X handle without @
+  telegram: "elysiummpepe" // Telegram username, from t.me/<name>
 };
 
 (function(){
@@ -599,6 +604,8 @@ var ELEPE = {
     so.href='https://x.com/intent/post?text='+encodeURIComponent('Guard the path. Welcome the stranger. Never leave your people behind. \uD83D\uDC38\u2694\uFE0F @'+xh);
     so.hidden=false;
   }
+  var tg=(ELEPE.telegram||'').trim().replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'');
+  if(tg){var tc=document.getElementById('tgChannel');tc.href='https://t.me/'+encodeURIComponent(tg);tc.hidden=false;document.getElementById('tgHandle').textContent='t.me/'+tg;}
 })();
 </script>
 </body>
