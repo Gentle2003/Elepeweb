@@ -10,4 +10,15 @@ Preview locally:
 python3 -m http.server 8000
 ```
 
-Community links in the "Climb with ELEPE" section are placeholders marked "Soon".
+## Launch details
+
+The contract address and Dexscreener link are set at the top of the `<script>` block in `index.html`:
+
+```js
+var ELEPE = {
+  contract: "",      // e.g. "0x1234...abcd"
+  dexscreener: ""    // e.g. "https://dexscreener.com/hyperliquid/0x..."
+};
+```
+
+While they're empty the page shows "Announced at launch" and "Dexscreener · soon". Fill them in and the copy button and Dexscreener button switch on.
