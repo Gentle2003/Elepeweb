@@ -16,9 +16,10 @@ The contract address and Dexscreener link are set at the top of the `<script>` b
 
 ```js
 var ELEPE = {
-  contract: "",      // e.g. "0x1234...abcd"
-  dexscreener: ""    // e.g. "https://dexscreener.com/hyperliquid/0x..."
+  contract: "",      // token contract address
+  dexscreener: "",   // full Dexscreener URL
+  x: ""              // X handle without @
 };
 ```
 
-While they're empty the page shows "Announced at launch" and "Dexscreener · soon". Fill them in and the copy button and Dexscreener button switch on.
+Anything left empty is hidden on the page. Fill a value in and its section appears: the contract box with a copy button, the Dexscreener button, or the X links (channel card, footer and "Take the oath on X").
