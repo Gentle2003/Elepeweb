@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="media/elepe-head.webp" type="image/webp">
+<meta property="og:title" content="ELEPE">
+<meta property="og:description" content="The teal frog guardian of the habitat. Cloak, wooden sword, and a summit to hold.">
+<meta property="og:image" content="media/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ELEPE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ELEPE, the teal frog guardian of the habitat. Cloak, wooden sword, and a summit to hold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a film first. Full-bleed footage under a HUD frame, then field-notes sections read like a recon dossier on the guardian. */
+:root{
+  --ink:#0d1517;          /* habitat dusk */
+  --ink-2:#142023;        /* raised panel */
+  --line:#2a3b3d;         /* HUD hairline */
+  --sand:#e6d6b4;         /* cloak linen, main text */
+  --sand-dim:#a89d86;     /* secondary text */
+  --teal:#5fd0c3;         /* skin + HUD accent */
+  --amber:#f2b866;        /* golden hour */
+  --display:"Jost","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--sand);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font:500 .72rem/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+h2{font:200 clamp(2rem,5vw,3.4rem)/1.05 var(--display);letter-spacing:.06em;margin:0;text-wrap:balance}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;inset:0 0 auto;z-index:5}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:300 1.05rem/1 var(--display);letter-spacing:.42em}
+.brand img{width:34px;height:34px;border-radius:50%;background:var(--ink-2);border:1px solid var(--line)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.nav ul a{text-decoration:none;color:var(--sand);opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--teal)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:#000;overflow:hidden}
+.hero video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;max-height:88vh;object-fit:cover;background:#000}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,21,23,.55) 0%,rgba(13,21,23,0) 22%,rgba(13,21,23,0) 60%,var(--ink) 100%)}
+.hud{position:absolute;inset:clamp(14px,3vw,36px);pointer-events:none;z-index:2}
+.hud i{position:absolute;width:22px;height:22px;border:1px solid var(--teal);opacity:.7}
+.hud i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.hud i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.hud i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.hud i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.hero-copy{position:absolute;z-index:3;left:0;right:0;bottom:clamp(18px,5vw,64px)}
+.hero-copy .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hero h1{margin:0;font:200 clamp(3.2rem,12vw,9.5rem)/.9 var(--display);letter-spacing:.32em;margin-right:-.32em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero p{margin:.8rem 0 0;max-width:34ch;font-size:clamp(.95rem,1.6vw,1.1rem);color:var(--sand)}
+.controls{display:flex;gap:10px;pointer-events:auto}
+.btn{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--teal);background:rgba(13,21,23,.55);color:var(--sand);
+  font:500 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:13px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-decoration:none}
+.btn:hover{background:var(--teal);color:var(--ink)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.btn[aria-pressed="true"] .dot{background:var(--teal);box-shadow:0 0 0 3px rgba(95,208,195,.25)}
+.btn:hover .dot{background:var(--ink)}
+.progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(95,208,195,.15);z-index:4}
+.progress b{display:block;height:100%;width:0;background:var(--teal)}
+
+/* ---------- telemetry strip ---------- */
+.strip{border-block:1px solid var(--line);background:var(--ink)}
+.strip .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.strip div{padding:16px 14px;border-left:1px solid var(--line);min-width:0}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip dt{font:500 .66rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dim)}
+.strip dd{margin:.45rem 0 0;font:500 .95rem/1.2 var(--mono);color:var(--sand);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip dd em{font-style:normal;color:var(--teal)}
+
+/* ---------- guardian ---------- */
+section{padding-block:clamp(64px,10vw,120px)}
+.guardian .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,6vw,80px);align-items:center}
+.portrait{position:relative;aspect-ratio:1;max-width:100%}
+.portrait::before{content:"";position:absolute;inset:8% 6% 0;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,rgba(242,184,102,.32),rgba(242,184,102,0) 62%)}
+.portrait img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.portrait .tag{position:absolute;font:500 .66rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:8px}
+.portrait .tag::before{content:"";width:28px;height:1px;background:var(--teal)}
+.portrait .t1{top:24%;right:-2%}
+.portrait .t2{top:12%;left:0;flex-direction:row-reverse}
+.portrait .t2::before{display:none}.portrait .t2::after{content:"";width:28px;height:1px;background:var(--teal)}
+.portrait .t3{bottom:16%;right:0}
+.dossier{display:grid;gap:22px;min-width:0}
+.dossier p{margin:0;max-width:56ch;color:var(--sand);font-size:1.05rem}
+.dossier p + p{color:var(--sand-dim)}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin:8px 0 0}
+.specs div{padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
+.specs div:nth-child(odd){padding-right:16px}
+.specs dt{font:500 .66rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dim)}
+.specs dd{margin:.4rem 0 0;font-weight:500}
+.swatch{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;margin-right:.45em;border:1px solid rgba(255,255,255,.2)}
+
+/* ---------- film ---------- */
+.film{background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%)}
+.film-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.film-head p{margin:0;max-width:44ch;color:var(--sand-dim)}
+.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.shot button{all:unset;cursor:pointer;display:grid;gap:10px;width:100%}
+.shot .frame{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;border:1px solid var(--line);background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,filter .3s}
+.shot button:hover img,.shot button:focus-visible img{transform:scale(1.06)}
+.shot button:focus-visible .frame{outline:2px solid var(--teal);outline-offset:2px}
+.shot .tc{position:absolute;left:6px;top:6px;font:500 .62rem/1 var(--mono);letter-spacing:.08em;background:rgba(13,21,23,.7);color:var(--sand);padding:4px 5px;font-variant-numeric:tabular-nums}
+.shot.on .frame{border-color:var(--teal)}
+.shot.on .tc{background:var(--teal);color:var(--ink)}
+.shot .cap{display:grid;gap:2px}
+.shot .cap span:first-child{font:500 .66rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.shot .cap span:last-child{font-size:.88rem;color:var(--sand);line-height:1.35}
+
+/* ---------- creed ---------- */
+.creed .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px);align-items:start}
+.creed ol{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:c}
+.creed li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:12px;padding:20px 0;border-top:1px solid var(--line);counter-increment:c}
+.creed li:last-child{border-bottom:1px solid var(--line)}
+.creed li::before{content:counter(c,upper-roman);font:200 1.6rem/1 var(--display);color:var(--amber)}
+.creed li b{display:block;font:500 1.05rem/1.3 var(--body);margin-bottom:4px}
+.creed li span{color:var(--sand-dim)}
+.creed blockquote{margin:28px 0 0;font:300 clamp(1.3rem,2.6vw,1.8rem)/1.35 var(--display);letter-spacing:.02em;color:var(--sand);max-width:22ch}
+
+/* ---------- summit ---------- */
+.summit{position:relative;overflow:hidden;padding-block:0}
+.summit .bg{position:absolute;inset:0;background:url(media/poster.jpg) center 40%/cover no-repeat;opacity:.55}
+.summit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-2) 0%,rgba(13,21,23,.35) 40%,var(--ink) 100%)}
+.summit .wrap{position:relative;z-index:2;padding-block:clamp(90px,14vw,170px);display:grid;justify-items:center;text-align:center;gap:22px}
+.summit h2{letter-spacing:.24em;margin-right:-.24em}
+.summit p{margin:0;max-width:46ch;color:var(--sand)}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.links .btn[aria-disabled="true"]{border-color:var(--line);color:var(--sand-dim);cursor:default}
+.links .btn[aria-disabled="true"]:hover{background:rgba(13,21,23,.55);color:var(--sand-dim)}
+.links .soon{font-size:.62rem;color:var(--amber)}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px;font:500 .68rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sand-dim)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .strip .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .strip div:nth-child(4){border-left:0;padding-left:0}
+  .strip div:nth-child(n+4){border-top:1px solid var(--line)}
+  .guardian .wrap,.creed .wrap{grid-template-columns:minmax(0,1fr)}
+  .portrait{max-width:520px;width:100%;margin:0 auto}
+}
+@media (max-width:640px){
+  .nav ul{display:none}
+  .hero video{aspect-ratio:4/5;max-height:none}
+  .hero p{display:none}
+  .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .strip div:nth-child(-n+2){border-top:0}
+  .strip div:nth-child(5){grid-column:1/-1}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .specs{grid-template-columns:minmax(0,1fr)}
+  .specs div:nth-child(odd){padding-right:0}
+  .portrait .tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .shot img{transition:none}
+  .shot button:hover img{transform:none}
+}
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ELEPE home"><img src="media/elepe-head.webp" alt="">ELEPE</a>
+    <ul>
+      <li><a href="#guardian">Guardian</a></li>
+      <li><a href="#film-section">The film</a></li>
+      <li><a href="#creed">Creed</a></li>
+      <li><a href="#summit">Join</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-block:0" aria-label="ELEPE film">
+    <video id="film" src="media/elepe-film.mp4" poster="media/poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-copy">
+      <div class="wrap">
+        <div>
+          <div class="label">Guardian of the habitat</div>
+          <h1>ELEPE</h1>
+          <p>A teal frog in a sand cloak, walking to the edge of the world with a wooden sword.</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="sound" type="button" aria-pressed="false"><span class="dot"></span><span id="soundLabel">Play with sound</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><b id="bar"></b></div>
+  </section>
+
+  <dl class="strip">
+    <div class="wrap">
+      <div><dt>Subject</dt><dd>ELEPE <em>/ el·ee·pee</em></dd></div>
+      <div><dt>Position</dt><dd>Cliff, rim sector</dd></div>
+      <div><dt>Habitat</dt><dd>O'Neill cylinder</dd></div>
+      <div><dt>Armament</dt><dd>Wooden cross-sword</dd></div>
+      <div><dt>Status</dt><dd><em>●</em> Holding the summit</dd></div>
+    </div>
+  </dl>
+
+  <section class="guardian" id="guardian">
+    <div class="wrap">
+      <figure class="portrait" style="margin:0">
+        <img src="media/elepe-mascot.webp" alt="ELEPE: a teal frog head with heavy-lidded eyes and orange lips, wrapped in a worn sand-coloured cloak, a wooden sword strapped across his back." width="820" height="820">
+        <span class="tag t2">Eyes: half-lidded, unbothered</span>
+        <span class="tag t1">Skin: habitat teal</span>
+        <span class="tag t3">Cloak: field linen</span>
+      </figure>
+      <div class="dossier">
+        <div class="label">Field notes · the guardian</div>
+        <h2>Calm face. Long walk. Raised sword.</h2>
+        <p>ELEPE is the frog who walks the rim of the habitat. He wears the cloak he came in with, carries a sword cut from wood, and doesn't hurry. When he reaches the edge, he lifts the blade over the valley and the name goes up with it.</p>
+        <p>He first showed up in a launch film: a hand on a cloak, a climb to the cliff, a close-up of a very steady face, then the sword. Everything on this page comes from that film.</p>
+        <dl class="specs">
+          <div><dt>Skin</dt><dd><span class="swatch" style="background:var(--teal)"></span>Habitat teal</dd></div>
+          <div><dt>Lips</dt><dd><span class="swatch" style="background:#c8673a"></span>Burnt orange</dd></div>
+          <div><dt>Cloak</dt><dd><span class="swatch" style="background:#b39a72"></span>Worn sand linen</dd></div>
+          <div><dt>Blade</dt><dd>Wood, leather-wrapped grip</dd></div>
+          <div><dt>Light</dt><dd>Golden hour, always</dd></div>
+          <div><dt>Temper</dt><dd>Determined, never loud</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" id="film-section" aria-labelledby="filmTitle">
+    <div class="wrap">
+      <div class="film-head">
+        <div style="display:grid;gap:14px">
+          <div class="label">The film · 10.5 s · six shots</div>
+          <h2 id="filmTitle">Shot by shot</h2>
+        </div>
+        <p>Pick a shot to jump the film at the top of the page to that moment.</p>
+      </div>
+      <ol class="shots" id="shots">
+        <li class="shot"><button type="button" data-t="0"><span class="frame"><img src="media/shot-1.jpg" alt="Close-up of the cloak and a teal hand" loading="lazy"><span class="tc">00:00</span></span><span class="cap"><span>Shot 1</span><span>Hand on the cloak</span></span></button></li>
+        <li class="shot"><button type="button" data-t="0.9"><span class="frame"><img src="media/shot-2.jpg" alt="ELEPE from behind on a rocky cliff above the habitat" loading="lazy"><span class="tc">00:01</span></span><span class="cap"><span>Shot 2</span><span>The cliff</span></span></button></li>
+        <li class="shot"><button type="button" data-t="3.2"><span class="frame"><img src="media/shot-3.jpg" alt="ELEPE walking toward the edge, cloak in the wind" loading="lazy"><span class="tc">00:03</span></span><span class="cap"><span>Shot 3</span><span>The walk</span></span></button></li>
+        <li class="shot"><button type="button" data-t="5.16"><span class="frame"><img src="media/shot-4.jpg" alt="Close-up of ELEPE's face, calm and determined" loading="lazy"><span class="tc">00:05</span></span><span class="cap"><span>Shot 4</span><span>The face</span></span></button></li>
+        <li class="shot"><button type="button" data-t="6.2"><span class="frame"><img src="media/shot-5.jpg" alt="ELEPE raising the wooden sword overhead" loading="lazy"><span class="tc">00:06</span></span><span class="cap"><span>Shot 5</span><span>Sword up</span></span></button></li>
+        <li class="shot"><button type="button" data-t="7.2"><span class="frame"><img src="media/shot-6.jpg" alt="Wide shot with the ELEPE title over the valley" loading="lazy"><span class="tc">00:07</span></span><span class="cap"><span>Shot 6</span><span>The name</span></span></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="creed" id="creed">
+    <div class="wrap">
+      <div style="display:grid;gap:14px">
+        <div class="label">The creed</div>
+        <h2>How ELEPE moves</h2>
+        <blockquote>“Walk slow. Climb anyway. Raise it when you get there.”</blockquote>
+      </div>
+      <ol>
+        <li><div><b>Keep the cloak</b><span>Frayed edges are proof of distance. He never trades it in.</span></div></li>
+        <li><div><b>Face it calmly</b><span>Half-lidded eyes, flat mouth. Nothing in the valley rattles him.</span></div></li>
+        <li><div><b>Go to the edge</b><span>The best view in the habitat is at the end of the hardest walk.</span></div></li>
+        <li><div><b>Raise the sword</b><span>Wooden, not steel. It was never about the blade.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="summit" id="summit">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="label">The summit</div>
+      <h2>CLIMB WITH ELEPE</h2>
+      <p>The community gathers at the edge. Links open here as soon as they go live.</p>
+      <div class="links">
+        <a class="btn" aria-disabled="true" role="link">X / Twitter <span class="soon">Soon</span></a>
+        <a class="btn" aria-disabled="true" role="link">Telegram <span class="soon">Soon</span></a>
+        <a class="btn" aria-disabled="true" role="link">Chart <span class="soon">Soon</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ELEPE · guardian of the habitat</span>
+    <span>Community character inspired by the Elysium mainnet film</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var v=document.getElementById('film'),btn=document.getElementById('sound'),lab=document.getElementById('soundLabel'),bar=document.getElementById('bar');
+  var shots=[].slice.call(document.querySelectorAll('#shots .shot'));
+  var starts=shots.map(function(li){return parseFloat(li.querySelector('button').dataset.t)});
+  function setSound(on){
+    v.muted=!on;btn.setAttribute('aria-pressed',on?'true':'false');lab.textContent=on?'Sound on':'Play with sound';
+  }
+  btn.addEventListener('click',function(){
+    var on=v.muted;
+    if(on){v.currentTime=0;}
+    setSound(on);
+    var p=v.play();if(p&&p.catch)p.catch(function(){setSound(false)});
+  });
+  function tick(){
+    if(v.duration){bar.style.width=(v.currentTime/v.duration*100)+'%';}
+    var t=v.currentTime,idx=0;
+    for(var i=0;i<starts.length;i++){if(t>=starts[i]-0.01)idx=i;}
+    shots.forEach(function(li,i){li.classList.toggle('on',i===idx)});
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  shots.forEach(function(li){
+    li.querySelector('button').addEventListener('click',function(){
+      v.currentTime=parseFloat(this.dataset.t);
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+      v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    });
+  });
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+})();
+</script>
+</body>
+</html>
